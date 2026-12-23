@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims development | Parag Tiwari</title>
+<!-- __LICENSES__ -->
+<style>__CSS__</style>
+</head>
+<body>
+<header><div class="wrap flex">
+<div class="brand"><svg viewBox="0 0 40 36" width="38" height="36" aria-hidden="true"><path d="M1 32L17 4h7L8 32zm12 0L29 4h7L20 32Z" fill="#e3f2d8"/><path d="M25 32l7-12 7 12Z" fill="#e8b55f"/></svg>Casualty Portfolio Lab</div>
+<div class="author">Analysis by <strong>Parag Tiwari</strong></div>
+<button id="print" onclick="window.print()"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1v12m-5-5 5 5 5-5M2 12v6h16v-6"/></svg>Print / PDF</button>
+</div></header>
+<main class="wrap">
+<div class="flex heading">
+<div><div class="eyebrow">US insurance &nbsp; / &nbsp; NAIC Schedule P &nbsp; / &nbsp; 1998–2016</div>
+<h1>Claims development review</h1></div>
+<div class="filters"><label>Business line<select id="line"></select></label>
+<label>Accident year<select id="year"></select></label><button id="reset">Reset</button></div>
+</div>
+<nav aria-label="Report sections"><button id="overviewTab">Overview</button><button id="triangleTab">Loss triangle</button><button id="modelTab">Model test</button><button id="dataTab">Data &amp; sources</button></nav>
+<div id="kpi" aria-live="polite"></div>
+<section id="overview"><div class="pair">
+<article><h2>How much was paid by year ten?</h2><p id="hint"></p>
+<div id="legend">Actual paid ratio <i></i>2007 forecast</div><div id="trend"></div></article>
+<article><h2>Forecast gap by business line</h2><p id="scope"></p><div id="ranking"></div>
+<p class="keynote">Bars show gap size. Positive gaps mean payments exceeded the forecast.</p></article>
+</div>
+<aside><div class="eyebrow">Analyst’s note</div><div id="action"></div><button id="inspect">Inspect triangle →</button></aside>
+</section>
+<section id="triangle" hidden><article>
+<div class="flex"><h2>Cumulative payments per $100 of net earned premium</h2><div class="switch"><button id="asof">Known in 2007</button><button id="reveal">Show outcomes</button></div></div>
+<p id="triangleHint"></p>
+<div class="scroll"><table id="grid"></table></div>
+<p class="keynote">Green cells were available at year-end 2007. Ochre cells show subsequent payments through 2016. Read across each row to follow the same accident year. Values are cumulative.</p>
+</article></section>
+<section id="model" hidden><div class="pair">
+<article><h2>One-year payment forecast</h2><p>Weighted absolute percentage error · lower is better</p><div id="modelBars"></div><p id="diagnosis"></p></article>
+<article><h2>What did each model know?</h2>
+<p>At each year-end from 2007 through 2015, both methods used only transitions already observed. Each then predicted the next year’s additional payments.</p>
+<p><b>Chain ladder</b> estimates how cumulative paid losses grow from one age to the next using historical totals in each business line.</p>
+<p><b>Random forest</b> uses 160 trees to estimate the additional paid share of premium from line, age and current paid and incurred ratios.</p>
+<p><b>Scoring</b> divides summed absolute errors by summed absolute observed increments. The overview tests a separate, longer forecast to year ten.</p>
+</article></div>
+<article class="simulation"><div><h2>Stress the 2007 forecast</h2><p>Adjust the projected payments still to come. Paid amounts at the cutoff stay fixed.</p></div>
+<label>Change to future payments <strong id="rateLabel"></strong><input type="range" min="-30" max="60" value="0" id="rate"></label>
+<div id="scenario" aria-live="polite"></div></article>
+</section>
+<section id="data" hidden>
+<article><div class="flex"><h2>Source and calculations</h2><button id="download">Export selection ↓</button></div>
+<p>Casualty Actuarial Society loss reserving data, derived from US NAIC Schedule P filings. The <a href="https://chainladder-python.readthedocs.io/main/gallery/plot_next_diagonal_backtest.html">CLRD 2025 dataset</a> is distributed as <b>clrd2025.csv</b> in <a href="https://pypi.org/project/chainladder/0.10.1/">chainladder 0.10.1</a>. The file contains 71,650 observations for 374 reporting codes across six lines. These are historical insurer summaries, not individual claims.</p>
+<p>Each row below represents a line and accident year. Amounts use original source units. The paid ratio divides cumulative paid losses by net earned premium. Gap equals observed less projected payments at age ten. Entity counts can overlap across rows.</p>
+<div class="scroll"><table><thead><tr><th>Business line</th><th>Year</th><th>Codes</th><th>Net premium</th><th>Paid by 2007</th><th>Forecast at 10</th><th>Actual at 10</th><th>Gap</th></tr></thead><tbody id="rows"></tbody></table></div>
+</article></section>
+<footer><span>pp = percentage points · 2007 valuation · Accident years 1998–2007</span><span>Source: CAS / NAIC Schedule P · clrd2025</span></footer>
+</main>
+<script>
+const book=__BOOK__, panel=__TRIANGLE__, scores=__SCORES__;
+__JS__
+</script></body></html>

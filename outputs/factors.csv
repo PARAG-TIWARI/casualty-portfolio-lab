@@ -1,0 +1,55 @@
+line,age,pairs,factor
+Commercial auto,1,9,1.94643383
+Commercial auto,2,8,1.38448094
+Commercial auto,3,7,1.20522019
+Commercial auto,4,6,1.10025016
+Commercial auto,5,5,1.04076064
+Commercial auto,6,4,1.01832625
+Commercial auto,7,3,1.00777089
+Commercial auto,8,2,1.00349991
+Commercial auto,9,1,1.00208054
+Medical malpractice,1,9,6.86573920
+Medical malpractice,2,8,2.35828581
+Medical malpractice,3,7,1.65474349
+Medical malpractice,4,6,1.29356450
+Medical malpractice,5,5,1.16739100
+Medical malpractice,6,4,1.08923609
+Medical malpractice,7,3,1.05170500
+Medical malpractice,8,2,1.01727880
+Medical malpractice,9,1,1.00999460
+Other liability,1,9,3.35317159
+Other liability,2,8,1.82458332
+Other liability,3,7,1.33316426
+Other liability,4,6,1.15296994
+Other liability,5,5,1.09978452
+Other liability,6,4,1.06081622
+Other liability,7,3,1.03813100
+Other liability,8,2,1.02125451
+Other liability,9,1,1.01495214
+Private passenger auto,1,9,1.65690561
+Private passenger auto,2,8,1.17542167
+Private passenger auto,3,7,1.08686385
+Private passenger auto,4,6,1.04248069
+Private passenger auto,5,5,1.01921039
+Private passenger auto,6,4,1.00943176
+Private passenger auto,7,3,1.00456458
+Private passenger auto,8,2,1.00249611
+Private passenger auto,9,1,1.00164481
+Products liability,1,9,3.67914914
+Products liability,2,8,2.22348330
+Products liability,3,7,1.41851192
+Products liability,4,6,1.26957946
+Products liability,5,5,1.10120017
+Products liability,6,4,1.12827144
+Products liability,7,3,1.04081371
+Products liability,8,2,1.02911148
+Products liability,9,1,1.01967541
+Workers compensation,1,9,2.15045384
+Workers compensation,2,8,1.28942060
+Workers compensation,3,7,1.13967452
+Workers compensation,4,6,1.07299135
+Workers compensation,5,5,1.04361277
+Workers compensation,6,4,1.02742372
+Workers compensation,7,3,1.02595224
+Workers compensation,8,2,1.01850480
+Workers compensation,9,1,1.01295751

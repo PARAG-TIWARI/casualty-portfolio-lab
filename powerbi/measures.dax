@@ -1,0 +1,13 @@
+Earned Premium = SUM(Book[premium])
+
+Paid Ratio = DIVIDE(SUM(Book[paid]), [Earned Premium])
+
+Forecast Ratio = DIVIDE(SUM(Book[forecast]), [Earned Premium])
+
+Actual Ratio = DIVIDE(SUM(Book[actual]), [Earned Premium])
+
+Gap pp = 100 * ([Actual Ratio] - [Forecast Ratio])
+
+Future Paid = SUM(Book[actual]) - SUM(Book[paid])
+
+Expected Future = SUM(Book[forecast]) - SUM(Book[paid])
