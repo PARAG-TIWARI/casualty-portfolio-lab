@@ -21,6 +21,34 @@ A year-end 2007 forecast put ten-year payments at **68.46%** of net earned premi
 3. Open **Model test**. Compare the one-year error for that line, then reset to see how the ranking changes across the book. Stress future payments using the slider.
 4. In **Data & sources**, inspect the original-unit totals and export your selection.
 
+## Analytical architecture
+
+```mermaid
+flowchart LR
+ A[CAS Schedule P data] --> B[Python validation]
+ B --> C[SQLite analytical model]
+ C --> D[Development triangles]
+ D --> E[Chain ladder baseline]
+ D --> F[Random forest challenger]
+ E --> G[Historical backtest]
+ F --> G
+ G --> H[Dashboard and Power BI]
+ G --> I[Committee recommendations]
+```
+
+## Portfolio scorecard
+
+| Measure | Result | Interpretation |
+|---|---:|---|
+| Forecast paid-to-premium ratio | 68.46% | Historical baseline |
+| Observed paid-to-premium ratio | 69.03% | Realized outcome |
+| Aggregate gap | 0.57 pp | Aggregate accuracy can conceal segment risk |
+| Medical malpractice share of net shortfall | 85.1% | Priority for investigation |
+
+## Limitations and decision guardrails
+
+Historical aggregate development is not individual claim prediction. The sample is not a current market forecast; model comparisons must respect the historical information cutoff. A forecast gap alone does not establish its cause. Power BI source is provided; Desktop rendering has not been independently verified.
+
 ## Evidence and methodology
 
 | Stage | What to inspect |
